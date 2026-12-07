@@ -31,12 +31,5 @@ jobs:
           WECHAT_APP_SECRET: ${{ secrets.WECHAT_APP_SECRET }}
           WECHAT_OPEN_ID: ${{ secrets.WECHAT_OPEN_ID }}
           WECHAT_TEMPLATE_ID: ${{ secrets.WECHAT_TEMPLATE_ID }}
-          EMAIL_ENABLED: ${{ secrets.EMAIL_ENABLED }}
-          EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
-          EMAIL_SMTP_PORT: ${{ secrets.EMAIL_SMTP_PORT }}
-          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
-          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
-          EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
-          PUSH_WECHAT: ${{ secrets.PUSH_WECHAT }}
-          PUSH_EMAIL: ${{ secrets.PUSH_EMAIL }}
+          PUSH_WECHAT: "true"
         run: python main.py
