@@ -50,16 +50,16 @@ def main():
     wechat_template_id = os.getenv("WECHAT_TEMPLATE_ID", "")
 
     # 邮件配置
-    email_enabled = os.getenv("EMAIL_ENABLED", "true").lower() == "true"
-    email_host = os.getenv("EMAIL_SMTP_HOST", "smtp.qq.com")
-    email_port = int(os.getenv("EMAIL_SMTP_PORT", "587"))
-    email_sender = os.getenv("EMAIL_SENDER", "")
-    email_password = os.getenv("EMAIL_PASSWORD", "")
-    email_receiver = os.getenv("EMAIL_RECEIVER", "")
+    # email_enabled = os.getenv("EMAIL_ENABLED", "true").lower() == "true"
+    # email_host = os.getenv("EMAIL_SMTP_HOST", "smtp.qq.com")
+    # email_port = int(os.getenv("EMAIL_SMTP_PORT", "587"))
+    # email_sender = os.getenv("EMAIL_SENDER", "")
+    # email_password = os.getenv("EMAIL_PASSWORD", "")
+    # email_receiver = os.getenv("EMAIL_RECEIVER", "")
 
     # 推送开关
     push_wechat = os.getenv("PUSH_WECHAT", "true").lower() == "true"
-    push_email = os.getenv("PUSH_EMAIL", "true").lower() == "true"
+    push_email = os.getenv("PUSH_EMAIL", "False").lower() == "False"
 
     print("=" * 50)
     print("  ☯️  风水每日运道 · 天气预报")
@@ -96,7 +96,7 @@ def main():
     # --- Step 3: 格式化消息 ---
     print("\n[3/4] 📝 生成推送内容...")
     wechat_msg = format_wechat_data(lunar_data, fortune, weather_data)
-    email_html = format_email_html(lunar_data, fortune, weather_data)
+    # email_html = format_email_html(lunar_data, fortune, weather_data)
     console_output = format_console_output(lunar_data, fortune, weather_data)
     print("  内容生成完成 ✓")
 
@@ -114,15 +114,15 @@ def main():
             success_count += 1
 
     # 邮件推送
-    if push_email and email_enabled:
-        print("  → 邮件推送...")
-        subject = f"☯️ {lunar_data['lunar_month']}{lunar_data['lunar_day']} · 风水每日运道"
-        if send_email(
-            email_host, email_port,
-            email_sender, email_password, email_receiver,
-            subject, email_html,
-        ):
-            success_count += 1
+    # if push_email and email_enabled:
+    #     print("  → 邮件推送...")
+    #    subject = f"☯️ {lunar_data['lunar_month']}{lunar_data['lunar_day']} · 风水每日运道"
+    #    if send_email(
+    #         email_host, email_port,
+    #         email_sender, email_password, email_receiver,
+    #         subject, email_html,
+    #     ):
+    #         success_count += 1
 
     # --- 结果 ---
     print("\n" + "=" * 50)
