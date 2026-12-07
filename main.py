@@ -96,7 +96,12 @@ def main():
     # --- Step 3: 格式化消息 ---
     print("\n[3/4] 📝 生成推送内容...")
     wechat_msg = format_wechat_data(lunar_data, fortune, weather_data)
-    email_html = format_email_html(lunar_data, fortune, weather_data)
+    
+    # 👇 加上这行代码 👇
+    print(f"⚠️ 调试数据: {wechat_msg}")
+    
+    # email_html = format_email_html(lunar_data, fortune, weather_data)
+    
     console_output = format_console_output(lunar_data, fortune, weather_data)
     print("  内容生成完成 ✓")
 
