@@ -2,8 +2,13 @@
 """
 风水每日运道 + 天气预报 — 每日自动推送系统
 ============================================
-集成: cnlunar(黄历) + 和风天气 + 微信推送
+集成: cnlunar(黄历) + 和风天气 + 微信推送 + 邮件推送
 通过 GitHub Actions 每日定时运行，零成本部署
+
+使用方法:
+    1. cp .env.example .env  并填入真实配置
+    2. pip install -r requirements.txt
+    3. python main.py
 """
 
 import os
@@ -22,9 +27,11 @@ from providers.lunar_calendar import get_lunar_data, get_fortune_summary
 from providers.weather import get_weather
 from templates.formatter import (
     format_wechat_data,
+    format_email_html,
     format_console_output,
 )
 from notifiers.wechat import send_wechat_message
+from notifiers.email_notifier import send_email
 
 
 def main():
@@ -42,8 +49,17 @@ def main():
     wechat_open_id = os.getenv("WECHAT_OPEN_ID", "")
     wechat_template_id = os.getenv("WECHAT_TEMPLATE_ID", "")
 
+    # 邮件配置
+    # email_enabled = os.getenv("EMAIL_ENABLED", "true").lower() == "true"
+    # email_host = os.getenv("EMAIL_SMTP_HOST", "smtp.qq.com")
+    # email_port = int(os.getenv("EMAIL_SMTP_PORT", "587"))
+    # email_sender = os.getenv("EMAIL_SENDER", "")
+    # email_password = os.getenv("EMAIL_PASSWORD", "")
+    # email_receiver = os.getenv("EMAIL_RECEIVER", "")
+
     # 推送开关
     push_wechat = os.getenv("PUSH_WECHAT", "true").lower() == "true"
+    push_email = os.getenv("PUSH_EMAIL", "false").lower() == "false"
 
     print("=" * 50)
     print("  ☯️  风水每日运道 · 天气预报")
@@ -80,6 +96,7 @@ def main():
     # --- Step 3: 格式化消息 ---
     print("\n[3/4] 📝 生成推送内容...")
     wechat_msg = format_wechat_data(lunar_data, fortune, weather_data)
+    email_html = format_email_html(lunar_data, fortune, weather_data)
     console_output = format_console_output(lunar_data, fortune, weather_data)
     print("  内容生成完成 ✓")
 
@@ -95,8 +112,17 @@ def main():
             wechat_open_id, wechat_template_id, wechat_msg,
         ):
             success_count += 1
-        else:
-            print("  ❌ 微信推送失败，请检查微信公众号配置")
+
+    # 邮件推送
+    # if push_email and email_enabled:
+     #    print("  → 邮件推送...")
+      #   subject = f"☯️ {lunar_data['lunar_month']}{lunar_data['lunar_day']} · 风水每日运道"
+      #   if send_email(
+      #       email_host, email_port,
+      #       email_sender, email_password, email_receiver,
+      #       subject, email_html,
+      #   ):
+      #      success_count += 1
 
     # --- 结果 ---
     print("\n" + "=" * 50)
